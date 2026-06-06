@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Countries Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- background blobs removed (kept in CSS if needed) -->
+
+    <!-- globe and theme toggle removed -->
+
+    <header class="hero">
+        <div class="hero-inner">
+            <h1 class="hero-title">Countries Explorer</h1>
+            <p class="hero-sub">Explore information about countries around the world 🌎</p>
+
+            <div class="search-wrap">
+                <label for="search" class="visually-hidden">Search countries</label>
+                <div style="display:flex;gap:12px;align-items:center;width:100%;justify-content:center;">
+                    <div class="search-glass" style="flex:1;max-width:720px;">
+                        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 001.57-5.34C15.18 5.59 12.13 3 8.59 3S2 5.59 2 8.39 5.05 13.78 8.59 13.78c1.61 0 3.09-.59 4.22-1.57l.27.28v.79L18 20.49 20.49 18 15.5 14zM8.59 12c-2.01 0-3.64-1.48-3.64-3.31S6.58 5.38 8.59 5.38 12.23 6.86 12.23 8.69 10.6 12 8.59 12z"/></svg>
+                        <input id="search" type="search" placeholder="Search countries, e.g. Canada" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div id="loading" class="loading" role="status" aria-hidden="true"><span class="spinner"></span></div>
+        <section id="cards" class="cards" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">Made with ❤️ for exploring the world</div>
+    </footer>
+
+        <!-- Country details modal -->
+        <div id="country-modal" class="country-modal" aria-hidden="true" hidden>
+            <div id="modalOverlay" class="country-modal__overlay" tabindex="-1"></div>
+            <div class="country-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalCountryName">
+                <button id="modalClose" class="country-modal__close" aria-label="Close">✕</button>
+                <div id="modalBody" class="country-modal__body">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
